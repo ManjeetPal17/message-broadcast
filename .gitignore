@@ -1,0 +1,162 @@
+# =========================
+
+# Miscellaneous
+
+# =========================
+
+*.class
+*.log
+*.pyc
+*.pyo
+*.pyd
+*.swp
+.DS_Store
+Thumbs.db
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# =========================
+
+# IDE
+
+# =========================
+
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# =========================
+
+# Flutter / Dart
+
+# =========================
+
+.dart_tool/
+**/.dart_tool/
+
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+
+.pub/
+.pub-cache/
+
+build/
+**/build/
+
+coverage/
+**/coverage/
+
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Flutter generated
+
+**/doc/api/
+**/ios/Flutter/.last_build_id
+
+# =========================
+
+# Android
+
+# =========================
+
+.gradle/
+**/.gradle/
+
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# =========================
+
+# iOS
+
+# =========================
+
+Pods/
+**/Pods/
+
+# =========================
+
+# Node.js
+
+# =========================
+
+node_modules/
+**/node_modules/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+
+# Python
+
+# =========================
+
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+**pycache**/
+**/**pycache**/
+
+*.pyc
+*.pyo
+
+# =========================
+
+# Environment Variables
+
+# =========================
+
+.env
+.env.*
+*.env
+
+# =========================
+
+# Firebase
+
+# =========================
+
+google-services.json
+GoogleService-Info.plist
+
+# =========================
+
+# Symbolication
+
+# =========================
+
+app.*.symbols
+app.*.map.json
+
+# =========================
+
+# Temporary Files
+
+# =========================
+
+*.tmp
+*.temp
+*.cache
+
+# =========================
+
+# OS Generated
+
+# =========================
+
+Desktop.ini
+ehthumbs.db

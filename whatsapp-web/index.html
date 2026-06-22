@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Web | Premium</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+      <div class="login-top-bar"></div>
+      <div class="login-container">
+        <div class="login-header">
+          <div class="logo">
+            <i class="fab fa-whatsapp"></i>
+            <span>WHATSAPP WEB</span>
+          </div>
+        </div>
+        <div class="login-box">
+          <div class="login-instructions">
+            <h2>Use WhatsApp on your computer</h2>
+            <ol>
+              <li>Enter your phone number below.</li>
+              <li>Start messaging your contacts instantly.</li>
+              <li>Messages are synced with your mobile app.</li>
+            </ol>
+          </div>
+          <div class="login-form-container">
+            <div class="login-form">
+              <input type="text" id="phone-input" placeholder="Phone Number (e.g. 91...)" />
+              <button id="login-btn">Start Messaging</button>
+            </div>
+            <div class="login-footer">
+              <p><i class="fas fa-lock"></i> End-to-end encrypted</p>
+            </div>
+            <div style="margin-top:16px;padding:12px 16px;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.35);border-radius:12px;font-size:12px;color:#128c7e;line-height:1.6;">
+              <b>💡 To see Flutter app messages:</b><br>
+              Log in with sender phone (default: <b>919876543210</b>)<br>
+              or the receiver's phone to see the conversation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App Container (Hidden by default) -->
+    <div id="main-container" class="main-container" style="display: none;">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <!-- Profile Panel (Slides over sidebar) -->
+        <div id="profile-panel" class="side-drawer" style="display: none;">
+          <header class="drawer-header glass-header">
+            <button id="close-profile-btn"><i class="fas fa-arrow-left"></i></button>
+            <span>Profile</span>
+          </header>
+          <div class="drawer-content">
+            <div class="profile-avatar-clickable">
+              <div class="profile-avatar-large" id="profile-avatar-display">U</div>
+              <div class="avatar-overlay"><i class="fas fa-camera"></i> CHANGE PROFILE PHOTO</div>
+            </div>
+            <div class="profile-info-section">
+              <label>Your Name</label>
+              <div class="editable-field">
+                <span id="display-name">WhatsApp User</span>
+                <i class="fas fa-pen"></i>
+              </div>
+              <p class="field-hint">This is not your username or pin. This name will be visible to your WhatsApp
+                contacts.</p>
+            </div>
+            <div class="profile-info-section">
+              <label>About</label>
+              <div class="editable-field">
+                <span id="display-about">Hey there! I am using WhatsApp.</span>
+                <i class="fas fa-pen"></i>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button id="logout-btn-sidebar" class="danger-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+          </div>
+        </div>
+
+        <header class="sidebar-header glass-header">
+          <div class="user-avatar-container">
+            <div class="user-avatar" id="current-user-avatar" title="Profile">U</div>
+          </div>
+          <div class="header-actions">
+            <div class="sync-indicator" title="Synced" id="sync-status">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <button title="Status"><i class="fas fa-circle-notch"></i></button>
+            <button title="New chat" id="new-chat-btn"><i class="fas fa-plus"></i></button>
+            <button title="Menu" id="sidebar-menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+          </div>
+        </header>
+
+        <div class="search-container">
+          <div class="search-bar">
+            <button class="search-icon"><i class="fas fa-search"></i></button>
+            <input type="text" id="receiver-input" placeholder="Search or start new chat" />
+          </div>
+        </div>
+
+        <div class="chat-list" id="chat-list">
+          <!-- Chat items will be injected here -->
+        </div>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="chat-area">
+        <!-- Welcome Screen (Shown when no chat is selected) -->
+        <div id="welcome-screen" class="welcome-screen">
+          <div class="welcome-content">
+            <img src="https://static.whatsapp.net/rsrc.php/v3/y6/r/wa669ae5dbc.png" alt="WhatsApp Web" />
+            <h1>WhatsApp Web</h1>
+            <p>Send and receive messages without keeping your phone online.<br>Use WhatsApp on up to 4 linked devices
+              and 1 phone at the same time.</p>
+            <div class="welcome-footer">
+              <i class="fas fa-lock"></i> End-to-end encrypted
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Chat Window -->
+        <div id="active-chat" class="active-chat" style="display: none;">
+          <header class="chat-header glass-header">
+            <div class="chat-contact-info" id="chat-info-trigger">
+              <div class="contact-avatar" id="active-chat-avatar">?</div>
+              <div class="contact-details">
+                <h3 id="active-chat-name">Contact Name</h3>
+                <span id="active-chat-status">online</span>
+              </div>
+            </div>
+            <div class="chat-actions">
+              <button title="Search message"><i class="fas fa-search"></i></button>
+              <button title="Menu"><i class="fas fa-ellipsis-v"></i></button>
+            </div>
+          </header>
+
+          <div class="message-container" id="message-container">
+            <!-- Messages will be injected here -->
+          </div>
+
+          <footer class="chat-input-area">
+            <div class="input-actions-left">
+              <button title="Emojis"><i class="far fa-smile"></i></button>
+              <button title="Attach"><i class="fas fa-plus"></i></button>
+            </div>
+            <div class="input-wrapper">
+              <input type="text" id="message-input" placeholder="Type a message" autocomplete="off" />
+            </div>
+            <div class="input-actions-right">
+              <button id="send-btn" class="send-btn">
+                <i class="fas fa-paper-plane" id="send-icon"></i>
+              </button>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- Right Contact Info Panel -->
+      <div class="info-panel" id="info-panel" style="display: none;">
+        <header class="info-header">
+          <button id="close-info-btn"><i class="fas fa-times"></i></button>
+          <span>Contact Info</span>
+        </header>
+        <div class="info-content">
+          <div class="info-avatar-large" id="info-avatar">?</div>
+          <h2 id="info-name">Contact</h2>
+          <p id="info-phone">+91 ...</p>
+          <div class="info-edit-name">
+            <label>Name</label>
+            <div class="info-name-row">
+              <input type="text" id="info-name-input" placeholder="Contact name" maxlength="64" />
+              <button type="button" id="info-name-save-btn">Save</button>
+            </div>
+          </div>
+          <hr />
+          <div class="info-actions">
+            <button id="logout-btn-premium" class="danger-btn"><i class="fas fa-sign-out-alt"></i> Logout
+              System</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Chat Modal -->
+    <div id="new-chat-modal" class="modal" style="display: none;">
+      <div class="modal-content animate-zoom">
+        <div class="modal-header">
+          <h3>Start new chat</h3>
+          <span class="close-modal" id="close-modal">&times;</span>
+        </div>
+        <div class="modal-body">
+          <p>Enter the phone number you want to message:</p>
+          <input type="text" id="new-contact-input" placeholder="Type phone number (e.g. 91...)" />
+          <button id="start-new-chat-btn">Start Chatting</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+=== Testing Platform Separation ===
+
+1. Sending Instagram Message...
+Send Insta Status: 201
+Send Insta Response: {'data': [{'_id': '698b46a597deed89d925854c', 'receiver': '919876543211', 'receiver_name': '', 'sender': '919876543210', 'sender_name': '', 'status': 'sent', 'text': 'Insta Test 1770735267.2155707', 'timestamp': '2026-02-10T20:24:29.251599'}], 'message': 'Messages saved for 1 receivers', 'success': True, 'whatsapp_statuses': {'919876543211': 'success_mock'}}
+
+2. Sending WhatsApp Message...
+Send WA Status: 201
+Send WA Response: {'data': [{'_id': '698b46a797deed89d925854d', 'receiver': '919876543211', 'receiver_name': '', 'sender': '919876543210', 'sender_name': '', 'status': 'sent', 'text': 'WhatsApp Test 1770735269.2546048', 'timestamp': '2026-02-10T20:24:31.303399'}], 'message': 'Messages saved for 1 receivers', 'success': True, 'whatsapp_statuses': {'919876543211': 'success_mock'}}
+
+3. Checking WhatsApp Conversations (platform='whatsapp')...
+WA Conversations: {
+  "conversations": [
+    {
+      "contact_name": "",
+      "contact_phone": "919876543211",
+      "last_message": "WhatsApp Test 1770735269.2546048",
+      "last_message_time": "2026-02-10T20:24:31.303000"
+    }
+  ],
+  "success": true
+}
+Simran WA Last Msg: WhatsApp Test 1770735269.2546048
+VERDICT WA: PASS
+
+4. Checking Instagram Conversations (platform='instagram')...
+Insta Conversations: {
+  "conversations": [
+    {
+      "contact_name": "",
+      "contact_phone": "919876543211",
+      "last_message": "WhatsApp Test 1770735269.2546048",
+      "last_message_time": "2026-02-10T20:24:31.303000"
+    }
+  ],
+  "success": true
+}
+Simran Insta Last Msg: WhatsApp Test 1770735269.2546048
+VERDICT INSTA: FAIL

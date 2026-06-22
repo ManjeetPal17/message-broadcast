@@ -1,0 +1,48 @@
+name: otp_app
+description: A Flutter app demonstrating Firebase Phone OTP login.
+
+publish_to: "none"
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^2.16.0
+  firebase_auth: ^4.7.0
+
+  # Sharing + launching
+  share_plus: ^12.0.1
+  url_launcher: ^6.1.10
+
+  # File picker for attachments (images, PDFs, etc.)
+  file_picker: ^10.3.10
+
+  # Contacts access
+  permission_handler: ^11.3.1
+  flutter_contacts: ^1.1.7
+
+  # Image picker
+  image_picker: ^1.0.7
+
+  # Shared preferences for local storage
+  shared_preferences: ^2.2.2
+  path_provider: ^2.1.1
+
+  # HTTP client for API calls
+  http: ^1.1.0
+
+  # WebView for in-app WhatsApp Web (dumb client)
+  webview_flutter: ^4.4.2
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
